@@ -1,0 +1,806 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Road Trip Planner ✦</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lobster+Two:ital,wght@0,400;0,700;1,400&family=Nunito:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --cream:    #FFF8EE;
+  --warm:     #FFF0D6;
+  --paper:    #FDEFD8;
+  --terracotta: #D4622A;
+  --terra-lt:   #F5C4A8;
+  --terra-bg:   #FDE9DA;
+  --sage:     #5A7A5E;
+  --sage-lt:  #C8DCC9;
+  --sage-bg:  #E8F2E8;
+  --sky:      #3A7CA5;
+  --sky-lt:   #BDD8EE;
+  --sky-bg:   #E4F0F8;
+  --mustard:  #C68C1A;
+  --must-lt:  #F5D78A;
+  --must-bg:  #FDF4DC;
+  --berry:    #8B3A62;
+  --berry-bg: #F5E0EC;
+  --ink:      #2C1F14;
+  --ink-mid:  #5C4A38;
+  --ink-soft: #9C8878;
+  --border:   rgba(44,31,20,0.12);
+  --radius:   16px;
+  --radius-sm: 10px;
+}
+
+body {
+  font-family: 'Nunito', sans-serif;
+  background: var(--cream);
+  color: var(--ink);
+  min-height: 100vh;
+  background-image:
+    radial-gradient(circle at 15% 15%, rgba(212,98,42,0.06) 0%, transparent 50%),
+    radial-gradient(circle at 85% 80%, rgba(90,122,94,0.07) 0%, transparent 50%),
+    url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23c68c1a' fill-opacity='0.03'%3E%3Ccircle cx='30' cy='30' r='2'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+}
+
+/* ── HERO ── */
+.hero {
+  background: var(--terracotta);
+  padding: 0;
+  position: relative;
+  overflow: hidden;
+}
+.hero-bg-shapes {
+  position: absolute; inset: 0; overflow: hidden; pointer-events: none;
+}
+.hero-bg-shapes::before {
+  content: '';
+  position: absolute;
+  width: 420px; height: 420px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.07);
+  top: -180px; right: -80px;
+}
+.hero-bg-shapes::after {
+  content: '';
+  position: absolute;
+  width: 200px; height: 200px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.05);
+  bottom: -60px; left: 60px;
+}
+
+.hero-inner {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 3rem 2rem 2.5rem;
+  position: relative;
+  text-align: center;
+}
+
+.hero-badge {
+  display: inline-block;
+  background: rgba(255,255,255,0.18);
+  color: rgba(255,255,255,0.95);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  padding: 5px 16px;
+  border-radius: 30px;
+  border: 1.5px solid rgba(255,255,255,0.3);
+  margin-bottom: 1.25rem;
+}
+
+.hero h1 {
+  font-family: 'Lobster Two', cursive;
+  font-size: clamp(2.8rem, 7vw, 5rem);
+  color: #fff;
+  line-height: 1;
+  margin-bottom: 0.5rem;
+  text-shadow: 2px 3px 0px rgba(0,0,0,0.15);
+  letter-spacing: 0.01em;
+}
+
+.hero-tagline {
+  font-size: 15px;
+  font-weight: 600;
+  color: rgba(255,255,255,0.8);
+  margin-bottom: 1.75rem;
+  letter-spacing: 0.02em;
+}
+
+.hero-doodles {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1.5rem;
+  font-size: 1.6rem;
+  opacity: 0.75;
+}
+
+/* wavy divider */
+.wavy-divider {
+  width: 100%;
+  overflow: hidden;
+  line-height: 0;
+  background: var(--terracotta);
+}
+.wavy-divider svg { display: block; width: 100%; }
+
+/* ── TABS ── */
+.tabs-wrap {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 1.5rem 2rem 0;
+  display: flex;
+  gap: 10px;
+}
+.tab-btn {
+  flex: 1;
+  background: var(--warm);
+  border: 2px solid var(--border);
+  border-radius: 40px;
+  padding: 11px 20px;
+  font-family: 'Nunito', sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--ink-mid);
+  cursor: pointer;
+  transition: all 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+}
+.tab-btn:hover { background: var(--terra-bg); border-color: var(--terra-lt); color: var(--terracotta); }
+.tab-btn.active {
+  background: var(--terracotta);
+  border-color: var(--terracotta);
+  color: white;
+  box-shadow: 0 4px 12px rgba(212,98,42,0.3);
+}
+
+/* ── PANELS ── */
+.panel { display: none; max-width: 860px; margin: 0 auto; padding: 1.5rem 2rem; }
+.panel.active { display: block; }
+
+/* ── UPLOAD PANEL ── */
+.upload-zone {
+  border: 2.5px dashed var(--terra-lt);
+  border-radius: var(--radius);
+  padding: 3rem 2rem;
+  text-align: center;
+  cursor: pointer;
+  background: var(--warm);
+  transition: all 0.25s;
+  margin-bottom: 1.25rem;
+  position: relative;
+  overflow: hidden;
+}
+.upload-zone::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: radial-gradient(circle at 50% 0%, rgba(212,98,42,0.05) 0%, transparent 70%);
+}
+.upload-zone:hover, .upload-zone.drag-over {
+  border-color: var(--terracotta);
+  background: var(--terra-bg);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(212,98,42,0.12);
+}
+.upload-big-icon { font-size: 3.5rem; margin-bottom: 0.75rem; display: block; }
+.upload-title {
+  font-family: 'Lobster Two', cursive;
+  font-size: 1.6rem;
+  color: var(--terracotta);
+  margin-bottom: 0.5rem;
+}
+.upload-sub {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink-soft);
+  margin-bottom: 1.5rem;
+  line-height: 1.7;
+}
+.upload-sub code {
+  background: var(--must-bg);
+  color: var(--mustard);
+  padding: 1px 7px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 700;
+  font-family: monospace;
+}
+#csvFileInput { display: none; }
+
+/* ── BUTTONS ── */
+.btn {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 10px 22px; border-radius: 30px;
+  border: 2px solid var(--ink);
+  background: transparent;
+  font-family: 'Nunito', sans-serif; font-size: 13px; font-weight: 700;
+  cursor: pointer; transition: all 0.2s; color: var(--ink);
+}
+.btn:hover { background: var(--ink); color: var(--cream); transform: translateY(-1px); }
+.btn-terra { border-color: var(--terracotta); color: var(--terracotta); }
+.btn-terra:hover { background: var(--terracotta); color: white; box-shadow: 0 4px 14px rgba(212,98,42,0.35); }
+.btn-sage { border-color: var(--sage); color: var(--sage); }
+.btn-sage:hover { background: var(--sage); color: white; box-shadow: 0 4px 14px rgba(90,122,94,0.35); }
+.btn-sm { padding: 7px 16px; font-size: 12px; }
+
+/* ── SCHEMA CARD ── */
+.schema-card {
+  background: white;
+  border: 2px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.25rem 1.5rem;
+  margin-bottom: 1.25rem;
+}
+.schema-card h3 {
+  font-size: 12px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--ink-soft); margin-bottom: 0.75rem;
+  display: flex; align-items: center; gap: 6px;
+}
+.schema-table { width: 100%; border-collapse: collapse; font-size: 12px; }
+.schema-table th { text-align: left; padding: 5px 10px; color: var(--ink-soft); font-weight: 700; border-bottom: 2px solid var(--border); }
+.schema-table td { padding: 6px 10px; color: var(--ink-mid); border-bottom: 1px solid rgba(44,31,20,0.05); }
+.schema-table tr:last-child td { border-bottom: none; }
+.col-name { font-family: monospace; color: var(--sky); font-size: 11px; font-weight: 700; }
+.col-req { background: var(--terra-bg); color: var(--terracotta); font-size: 10px; font-weight: 800; padding: 1px 6px; border-radius: 6px; margin-left: 4px; }
+
+/* ── MANUAL ENTRY ── */
+.actions-bar { display: flex; gap: 8px; justify-content: flex-end; margin-bottom: 1.25rem; flex-wrap: wrap; }
+.day-form-card {
+  background: white;
+  border: 2px solid var(--border);
+  border-radius: var(--radius);
+  margin-bottom: 12px;
+  overflow: hidden;
+  transition: box-shadow 0.2s;
+}
+.day-form-card:hover { box-shadow: 0 4px 16px rgba(44,31,20,0.08); }
+.day-form-header {
+  display: flex; align-items: center; gap: 8px; padding: 10px 14px;
+  background: linear-gradient(135deg, var(--terra-bg), var(--must-bg));
+  border-bottom: 2px solid var(--border); flex-wrap: wrap;
+}
+.day-num-badge {
+  background: var(--terracotta); color: white;
+  font-size: 10px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase;
+  padding: 3px 10px; border-radius: 20px; white-space: nowrap; flex-shrink: 0;
+}
+.day-form-header input {
+  flex: 1; min-width: 100px; border: 1.5px solid var(--border); border-radius: 8px;
+  padding: 6px 10px; font-family: 'Nunito', sans-serif; font-size: 13px; font-weight: 600;
+  color: var(--ink); background: white; outline: none; transition: border-color 0.2s;
+}
+.day-form-header input:focus { border-color: var(--terracotta); }
+.day-form-header input.narrow { flex: 0 0 85px; min-width: 0; }
+.day-form-body { padding: 12px 14px; }
+.stop-col-heads { display: grid; grid-template-columns: 90px 1fr 1fr 90px 32px; gap: 8px; margin-bottom: 4px; padding: 0 2px; }
+@media(max-width:580px){ .stop-col-heads { display: none; } }
+.stop-col-heads span { font-size: 10px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-soft); }
+.stop-row-form { display: grid; grid-template-columns: 90px 1fr 1fr 90px 32px; gap: 8px; align-items: center; margin-bottom: 7px; }
+@media(max-width:580px){ .stop-row-form { grid-template-columns: 1fr 1fr; gap: 6px; } }
+.stop-row-form select, .stop-row-form input {
+  padding: 7px 9px; border: 1.5px solid var(--border); border-radius: 8px;
+  font-family: 'Nunito', sans-serif; font-size: 12px; font-weight: 600; color: var(--ink);
+  background: var(--cream); outline: none; width: 100%; transition: border-color 0.2s;
+}
+.stop-row-form select:focus, .stop-row-form input:focus { border-color: var(--terracotta); background: white; }
+.del-btn {
+  width: 30px; height: 30px; border: 1.5px solid var(--border); border-radius: 8px;
+  background: none; cursor: pointer; font-size: 15px; color: var(--ink-soft);
+  display: flex; align-items: center; justify-content: center; transition: all 0.15s; flex-shrink: 0;
+}
+.del-btn:hover { border-color: var(--terracotta); color: var(--terracotta); background: var(--terra-bg); }
+.add-stop-btn {
+  display: flex; align-items: center; gap: 6px; background: none;
+  border: 1.5px dashed var(--terra-lt); border-radius: 8px; padding: 7px 12px;
+  cursor: pointer; font-family: 'Nunito', sans-serif; font-size: 12px; font-weight: 700;
+  color: var(--ink-soft); width: 100%; margin-top: 6px; transition: all 0.2s;
+}
+.add-stop-btn:hover { border-color: var(--terracotta); color: var(--terracotta); background: var(--terra-bg); }
+
+/* ── CONTROLS ── */
+.controls-section {
+  background: linear-gradient(135deg, #3D2010 0%, #1e3a2a 100%);
+  padding: 1.75rem 2rem;
+  position: relative;
+  overflow: hidden;
+}
+.controls-section::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='white' fill-opacity='0.03'%3E%3Cpath d='M0 20 L20 0 L40 20 L20 40Z'/%3E%3C/g%3E%3C/svg%3E");
+}
+.controls-inner { max-width: 860px; margin: 0 auto; display: grid; grid-template-columns: repeat(2,1fr); gap: 1rem 2rem; position: relative; }
+@media(min-width:600px){ .controls-inner { grid-template-columns: repeat(4,1fr); } }
+.ctrl label { display: block; font-size: 10px; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(255,255,255,0.45); margin-bottom: 7px; }
+.ctrl-row { display: flex; align-items: center; gap: 10px; }
+.ctrl-row input[type=range] {
+  flex: 1; -webkit-appearance: none; height: 4px;
+  background: rgba(255,255,255,0.2); border-radius: 4px; outline: none;
+}
+.ctrl-row input[type=range]::-webkit-slider-thumb {
+  -webkit-appearance: none; width: 16px; height: 16px; border-radius: 50%;
+  background: var(--must-lt); border: 2px solid #fff; cursor: pointer;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+}
+.ctrl-val { font-size: 14px; font-weight: 800; color: var(--must-lt); min-width: 54px; text-align: right; }
+
+/* ── METRICS ── */
+.metrics-section {
+  background: linear-gradient(135deg, #3D2010 0%, #1e3a2a 100%);
+  padding: 0 2rem 1.75rem;
+  position: relative;
+}
+.metrics-inner {
+  max-width: 860px; margin: 0 auto;
+  display: grid; grid-template-columns: repeat(2,1fr);
+  gap: 10px;
+}
+@media(min-width:500px){ .metrics-inner { grid-template-columns: repeat(4,1fr); } }
+.metric {
+  background: rgba(255,255,255,0.07);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: var(--radius-sm);
+  padding: 1rem 1.1rem;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.metric::before {
+  content: attr(data-icon);
+  position: absolute; top: 8px; right: 10px;
+  font-size: 1.2rem; opacity: 0.3;
+}
+.metric-label { font-size: 10px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(255,255,255,0.4); margin-bottom: 5px; }
+.metric-value { font-family: 'Lobster Two', cursive; font-size: 2rem; color: rgba(255,255,255,0.9); line-height: 1; }
+.metric-value.highlight { color: var(--must-lt); }
+
+/* ── PLANNER OUTPUT ── */
+.planner-wrap { max-width: 860px; margin: 0 auto; padding: 1.5rem 2rem; }
+
+.day-card {
+  background: white;
+  border: 2px solid var(--border);
+  border-radius: var(--radius);
+  margin-bottom: 12px;
+  overflow: hidden;
+  transition: all 0.2s;
+  position: relative;
+}
+.day-card:hover { box-shadow: 0 6px 20px rgba(44,31,20,0.1); transform: translateY(-1px); }
+
+.day-card-accent {
+  position: absolute; left: 0; top: 0; bottom: 0; width: 5px;
+  background: linear-gradient(180deg, var(--terracotta), var(--mustard));
+  border-radius: 0;
+}
+
+.day-header {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 14px 14px 14px 18px; cursor: pointer; user-select: none; gap: 12px;
+}
+.day-header:hover { background: rgba(44,31,20,0.02); }
+
+.day-header-left { display: flex; align-items: center; gap: 10px; min-width: 0; flex: 1; }
+.day-num-tag {
+  background: var(--terra-bg); color: var(--terracotta);
+  font-size: 10px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase;
+  padding: 3px 10px; border-radius: 20px; white-space: nowrap; flex-shrink: 0;
+}
+.day-title {
+  font-family: 'Lobster Two', cursive;
+  font-size: 1.2rem; color: var(--ink); flex: 1;
+  letter-spacing: 0.01em;
+}
+.day-meta { display: flex; align-items: center; gap: 6px; flex-shrink: 0; flex-wrap: wrap; justify-content: flex-end; }
+.pill {
+  font-size: 11px; font-weight: 700; padding: 3px 10px; border-radius: 20px; white-space: nowrap;
+}
+.pill-miles { background: var(--sky-bg); color: var(--sky); }
+.pill-refuel { background: var(--must-bg); color: var(--mustard); }
+.pill-date { background: var(--sage-bg); color: var(--sage); }
+
+.chevron {
+  width: 20px; height: 20px; display: flex; align-items: center; justify-content: center;
+  color: var(--ink-soft); font-size: 10px; transition: transform 0.25s; flex-shrink: 0;
+  background: var(--warm); border-radius: 50%; border: 1.5px solid var(--border);
+}
+.chevron.open { transform: rotate(90deg); background: var(--terra-bg); border-color: var(--terra-lt); color: var(--terracotta); }
+
+.day-body { display: none; border-top: 2px dashed rgba(44,31,20,0.08); }
+.day-body.open { display: block; }
+
+.stop {
+  display: flex; align-items: flex-start; gap: 12px;
+  padding: 11px 14px 11px 18px;
+  border-bottom: 1px solid rgba(44,31,20,0.05);
+  transition: background 0.15s;
+}
+.stop:hover { background: var(--cream); }
+.stop:last-child { border-bottom: none; }
+
+.stop-icon {
+  width: 34px; height: 34px; border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.1rem; flex-shrink: 0; margin-top: 1px;
+  border: 1.5px solid transparent;
+}
+.icon-gas  { background: var(--sky-bg);  border-color: var(--sky-lt); }
+.icon-food { background: var(--sage-bg); border-color: var(--sage-lt); }
+
+.stop-info { flex: 1; }
+.stop-name { font-size: 14px; font-weight: 700; color: var(--ink); line-height: 1.3; }
+.stop-detail { font-size: 12px; font-weight: 600; color: var(--ink-soft); margin-top: 2px; line-height: 1.4; }
+.stop-cost { font-size: 13px; font-weight: 700; color: var(--ink-mid); white-space: nowrap; padding-top: 3px; background: var(--warm); border-radius: 8px; padding: 3px 9px; align-self: flex-start; margin-top: 2px; }
+
+.empty-state { text-align: center; padding: 4rem 2rem; color: var(--ink-soft); }
+.empty-state .empty-icon { font-size: 3rem; margin-bottom: 1rem; }
+.empty-state p { font-family: 'Lobster Two', cursive; font-size: 1.4rem; color: var(--ink-mid); margin-bottom: 0.5rem; }
+.empty-state small { font-size: 13px; font-weight: 600; }
+
+/* ── TOAST ── */
+.toast {
+  position: fixed; bottom: 1.5rem; left: 50%; transform: translateX(-50%) translateY(80px);
+  background: var(--ink); color: var(--cream);
+  padding: 11px 22px; border-radius: 30px;
+  font-size: 13px; font-weight: 700; opacity: 0; transition: all 0.3s; z-index: 999;
+  white-space: nowrap; pointer-events: none;
+  box-shadow: 0 4px 20px rgba(44,31,20,0.3);
+}
+.toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
+
+/* ── FOOTER ── */
+footer {
+  text-align: center; padding: 2rem; font-size: 12px; font-weight: 700;
+  color: var(--ink-soft); letter-spacing: 0.04em;
+}
+footer span { color: var(--terracotta); }
+
+/* ── ANIMATIONS ── */
+@keyframes fadeUp { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+.hero-inner > * { animation: fadeUp 0.6s ease both; }
+.hero-badge { animation-delay: 0.05s; }
+.hero h1 { animation-delay: 0.12s; }
+.hero-tagline { animation-delay: 0.2s; }
+.hero-doodles { animation-delay: 0.28s; }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-bg-shapes"></div>
+  <div class="hero-inner">
+    <div class="hero-badge">✦ Trip Planner ✦</div>
+    <h1>Road Trip!</h1>
+    <p class="hero-tagline">Track food & gas stops · adjust costs on the fly</p>
+    <div class="hero-doodles">🌲 🚗 ⛽ 🍔 🏕️ 🗺️ 🌊</div>
+  </div>
+</div>
+
+<div class="wavy-divider">
+  <svg viewBox="0 0 1200 60" preserveAspectRatio="none" style="height:40px;">
+    <path d="M0,30 C150,60 350,0 600,30 C850,60 1050,0 1200,30 L1200,60 L0,60 Z" fill="#FFF8EE"/>
+  </svg>
+</div>
+
+<!-- TABS -->
+<div class="tabs-wrap">
+  <button class="tab-btn active" onclick="switchTab('upload')">📂 Upload CSV</button>
+  <button class="tab-btn" onclick="switchTab('manual')">✏️ Manual Entry</button>
+</div>
+
+<!-- UPLOAD PANEL -->
+<div class="panel active" id="panel-upload">
+  <div class="upload-zone" id="dropZone" onclick="document.getElementById('csvFileInput').click()">
+    <span class="upload-big-icon">🗂️</span>
+    <div class="upload-title">Drop your CSV here!</div>
+    <p class="upload-sub">
+      Needs columns: <code>day_num</code> <code>day_label</code> <code>date</code> <code>miles</code><br>
+      <code>stop_type</code> (food or gas) &nbsp;·&nbsp; <code>stop_name</code> &nbsp;·&nbsp; <code>stop_detail</code> &nbsp;·&nbsp; <code>cost</code>
+    </p>
+    <button class="btn btn-terra" onclick="event.stopPropagation();document.getElementById('csvFileInput').click()">✦ Choose file</button>
+    <input type="file" id="csvFileInput" accept=".csv">
+  </div>
+
+  <div class="schema-card">
+    <h3>📋 CSV column guide</h3>
+    <table class="schema-table">
+      <thead><tr><th>Column</th><th>Example</th><th>Notes</th></tr></thead>
+      <tbody>
+        <tr><td class="col-name">day_num</td><td>Day 3</td><td>Groups rows into a day card</td></tr>
+        <tr><td class="col-name">day_label</td><td>Eugene to Florence</td><td>Card title</td></tr>
+        <tr><td class="col-name">date</td><td>May 22</td><td>Small date badge</td></tr>
+        <tr><td class="col-name">miles <span class="col-req">required</span></td><td>65</td><td>Total driving miles for the day</td></tr>
+        <tr><td class="col-name">stop_type <span class="col-req">required</span></td><td>food / gas</td><td>Sets the icon</td></tr>
+        <tr><td class="col-name">stop_name</td><td>Breakfast in Eugene</td><td>Bold stop label</td></tr>
+        <tr><td class="col-name">stop_detail</td><td>Before grabbing the rental</td><td>Smaller description</td></tr>
+        <tr><td class="col-name">cost</td><td>~$15–25</td><td>Leave blank for gas stops</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- MANUAL PANEL -->
+<div class="panel" id="panel-manual">
+  <div class="actions-bar">
+    <button class="btn btn-sm" onclick="addDayForm()">+ Add day</button>
+    <button class="btn btn-sm btn-sage" onclick="buildFromManual()">Build planner ✦</button>
+  </div>
+  <div id="manualDays"></div>
+  <div style="display:flex;justify-content:center;gap:10px;margin-top:1rem;">
+    <button class="btn" onclick="addDayForm()">+ Add another day</button>
+    <button class="btn btn-terra" onclick="buildFromManual()">Build planner ✦</button>
+  </div>
+</div>
+
+<!-- CONTROLS -->
+<div id="controlsSection" style="display:none">
+  <div class="controls-section">
+    <div class="controls-inner">
+      <div class="ctrl"><label>⛽ Gas price / gal</label><div class="ctrl-row"><input type="range" min="3.0" max="6.0" step="0.1" value="4.00" id="gasPrice"><span class="ctrl-val" id="gasPriceOut">$4.00</span></div></div>
+      <div class="ctrl"><label>🚗 Car MPG</label><div class="ctrl-row"><input type="range" min="15" max="45" step="1" value="30" id="mpg"><span class="ctrl-val" id="mpgOut">30 mpg</span></div></div>
+      <div class="ctrl"><label>🍔 Daily food (2 ppl)</label><div class="ctrl-row"><input type="range" min="30" max="150" step="5" value="70" id="foodBudget"><span class="ctrl-val" id="foodOut">$70</span></div></div>
+      <div class="ctrl"><label>🪣 Tank size (gal)</label><div class="ctrl-row"><input type="range" min="10" max="20" step="1" value="13" id="tankSize"><span class="ctrl-val" id="tankOut">13 gal</span></div></div>
+    </div>
+  </div>
+  <div class="metrics-section">
+    <div class="metrics-inner">
+      <div class="metric" data-icon="🛣️"><div class="metric-label">Total miles</div><div class="metric-value" id="mTotalMiles">—</div></div>
+      <div class="metric" data-icon="⛽"><div class="metric-label">Est. gas cost</div><div class="metric-value" id="mTotalGas">—</div></div>
+      <div class="metric" data-icon="🍽️"><div class="metric-label">Est. food cost</div><div class="metric-value" id="mTotalFood">—</div></div>
+      <div class="metric" data-icon="💰"><div class="metric-label">Grand total</div><div class="metric-value highlight" id="mTotal">—</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- PLANNER OUTPUT -->
+<div id="plannerOutput" style="display:none">
+  <div class="planner-wrap">
+    <div class="actions-bar">
+      <button class="btn btn-sm" onclick="clearPlanner()">← Edit data</button>
+    </div>
+    <div id="daysContainer"></div>
+  </div>
+</div>
+
+<footer>Made with <span>♥</span> for the open road &nbsp;✦&nbsp; adjust sliders to match your car &amp; budget</footer>
+<div class="toast" id="toast"></div>
+
+<script>
+let tripData = [];
+let dayCounter = 0;
+
+function switchTab(tab) {
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  event.currentTarget.classList.add('active');
+  document.getElementById('panel-' + tab).classList.add('active');
+}
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg; t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2500);
+}
+
+// ── CSV ──
+function parseCSV(text) {
+  const lines = text.trim().split(/\r?\n/);
+  const headers = lines[0].split(',').map(h => h.trim().replace(/^"|"$/g, ''));
+  return lines.slice(1).filter(l => l.trim()).map(line => {
+    const vals = []; let cur = '', inQ = false;
+    for (let i = 0; i < line.length; i++) {
+      if (line[i] === '"') { inQ = !inQ; }
+      else if (line[i] === ',' && !inQ) { vals.push(cur.trim()); cur = ''; }
+      else { cur += line[i]; }
+    }
+    vals.push(cur.trim());
+    const obj = {};
+    headers.forEach((h, i) => obj[h] = (vals[i] || '').replace(/^"|"$/g, ''));
+    return obj;
+  });
+}
+
+function csvToTripData(rows) {
+  const dayMap = new Map();
+  rows.forEach(r => {
+    const key = r.day_num || 'Day ?';
+    if (!dayMap.has(key)) dayMap.set(key, { num: r.day_num || key, label: r.day_label || key, date: r.date || '', miles: parseInt(r.miles) || 0, stops: [] });
+    const day = dayMap.get(key);
+    if (r.stop_name || r.stop_type) day.stops.push({ type: (r.stop_type || 'food').toLowerCase().trim(), name: r.stop_name || '', detail: r.stop_detail || '', cost: r.cost || '' });
+  });
+  return [...dayMap.values()];
+}
+
+document.getElementById('csvFileInput').addEventListener('change', e => {
+  const file = e.target.files[0]; if (!file) return;
+  const reader = new FileReader();
+  reader.onload = ev => {
+    try { tripData = csvToTripData(parseCSV(ev.target.result)); showToast('🎉 Loaded ' + tripData.length + ' days!'); showPlanner(); }
+    catch { showToast('Hmm, error reading CSV — check the format!'); }
+  };
+  reader.readAsText(file);
+});
+
+const dropZone = document.getElementById('dropZone');
+dropZone.addEventListener('dragover', e => { e.preventDefault(); dropZone.classList.add('drag-over'); });
+dropZone.addEventListener('dragleave', () => dropZone.classList.remove('drag-over'));
+dropZone.addEventListener('drop', e => {
+  e.preventDefault(); dropZone.classList.remove('drag-over');
+  const file = e.dataTransfer.files[0]; if (!file) return;
+  const reader = new FileReader();
+  reader.onload = ev => {
+    try { tripData = csvToTripData(parseCSV(ev.target.result)); showToast('🎉 Loaded ' + tripData.length + ' days!'); showPlanner(); }
+    catch { showToast('Hmm, error reading the file!'); }
+  };
+  reader.readAsText(file);
+});
+
+// ── MANUAL ──
+function addDayForm() {
+  dayCounter++;
+  const id = dayCounter;
+  const card = document.createElement('div');
+  card.className = 'day-form-card'; card.id = 'dayForm-' + id;
+  card.innerHTML = `
+    <div class="day-form-header">
+      <span class="day-num-badge">Day ${id}</span>
+      <input type="text" placeholder="Label (e.g. Eugene to Florence)" id="dlabel-${id}">
+      <input type="text" placeholder="Date (May 22)" class="narrow" id="ddate-${id}">
+      <input type="number" placeholder="Miles" class="narrow" id="dmiles-${id}" min="0">
+      <button class="del-btn" onclick="document.getElementById('dayForm-${id}').remove()" title="Remove day">×</button>
+    </div>
+    <div class="day-form-body">
+      <div class="stop-col-heads"><span>Type</span><span>Stop name</span><span>Detail</span><span>Cost</span><span></span></div>
+      <div id="stops-${id}"></div>
+      <button class="add-stop-btn" onclick="addStopRow(${id})">✦ Add a stop</button>
+    </div>`;
+  document.getElementById('manualDays').appendChild(card);
+  addStopRow(id);
+}
+
+function addStopRow(dayId) {
+  const row = document.createElement('div');
+  row.className = 'stop-row-form';
+  row.innerHTML = `
+    <select><option value="food">🍽 food</option><option value="gas">⛽ gas</option></select>
+    <input type="text" placeholder="Stop name">
+    <input type="text" placeholder="Detail / note">
+    <input type="text" placeholder="~$15–25">
+    <button class="del-btn" onclick="this.parentElement.remove()">×</button>`;
+  document.getElementById('stops-' + dayId).appendChild(row);
+}
+
+function buildFromManual() {
+  const cards = document.querySelectorAll('.day-form-card');
+  if (!cards.length) { showToast('Add at least one day first!'); return; }
+  tripData = [];
+  cards.forEach((card, idx) => {
+    const id = card.id.replace('dayForm-', '');
+    const label = document.getElementById('dlabel-' + id)?.value.trim() || ('Day ' + (idx + 1));
+    const date  = document.getElementById('ddate-'  + id)?.value.trim() || '';
+    const miles = parseInt(document.getElementById('dmiles-' + id)?.value) || 0;
+    const stops = [];
+    card.querySelectorAll('.stop-row-form').forEach(row => {
+      const [sel, n, d, c] = row.querySelectorAll('select, input');
+      if (n?.value.trim()) stops.push({ type: sel?.value || 'food', name: n.value.trim(), detail: d?.value.trim() || '', cost: c?.value.trim() || '' });
+    });
+    tripData.push({ num: 'Day ' + (idx + 1), label, date, miles, stops });
+  });
+  showToast('🗺️ Built your planner!');
+  showPlanner();
+}
+
+// ── PLANNER ──
+function showPlanner() {
+  document.getElementById('controlsSection').style.display = 'block';
+  document.getElementById('plannerOutput').style.display = 'block';
+  document.getElementById('controlsSection').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  renderPlanner();
+}
+
+function clearPlanner() {
+  tripData = [];
+  document.getElementById('controlsSection').style.display = 'none';
+  document.getElementById('plannerOutput').style.display = 'none';
+}
+
+function parseMidCost(s) {
+  if (!s || /\$0/.test(s)) return 0;
+  const n = s.match(/\d+/g);
+  if (!n) return 0;
+  return n.length >= 2 ? (parseInt(n[0]) + parseInt(n[1])) / 2 : parseInt(n[0]);
+}
+
+function renderPlanner() {
+  const gasPrice   = parseFloat(document.getElementById('gasPrice').value);
+  const mpg        = parseInt(document.getElementById('mpg').value);
+  const foodBudget = parseInt(document.getElementById('foodBudget').value);
+  const tankSize   = parseInt(document.getElementById('tankSize').value);
+
+  document.getElementById('gasPriceOut').textContent = '$' + gasPrice.toFixed(2);
+  document.getElementById('mpgOut').textContent      = mpg + ' mpg';
+  document.getElementById('foodOut').textContent     = '$' + foodBudget;
+  document.getElementById('tankOut').textContent     = tankSize + ' gal';
+
+  const tankMiles = tankSize * mpg;
+  let totalGas = 0, totalFood = 0, totalMiles = 0;
+  const container = document.getElementById('daysContainer');
+  container.innerHTML = '';
+
+  if (!tripData.length) {
+    container.innerHTML = '<div class="empty-state"><div class="empty-icon">🗺️</div><p>No trip data yet!</p><small>Upload a CSV or use manual entry above.</small></div>';
+    return;
+  }
+
+  tripData.forEach((day, i) => {
+    const dayGas  = (day.miles / mpg) * gasPrice;
+    const refuels = Math.max(0, Math.ceil(day.miles / tankMiles) - 1);
+    totalGas   += dayGas; totalMiles += day.miles;
+    let dayFood = 0;
+    day.stops.forEach(s => { if (s.type === 'food') dayFood += parseMidCost(s.cost); });
+    if (dayFood === 0 && day.stops.some(s => s.type === 'food')) dayFood = foodBudget * 0.6;
+    totalFood += dayFood;
+
+    const card = document.createElement('div');
+    card.className = 'day-card';
+    card.style.animationDelay = (i * 0.05) + 's';
+    card.style.animation = 'fadeUp 0.4s ease both';
+    card.innerHTML = `
+      <div class="day-card-accent"></div>
+      <div class="day-header" onclick="toggleDay(${i})">
+        <div class="day-header-left">
+          <span class="day-num-tag">${day.num}</span>
+          <span class="day-title">${day.label}</span>
+        </div>
+        <div class="day-meta">
+          ${day.miles > 0 ? `<span class="pill pill-miles">🛣 ${day.miles} mi${dayGas > 0 ? ' · $' + Math.round(dayGas) : ''}</span>` : ''}
+          ${refuels > 0 ? `<span class="pill pill-refuel">⛽ ${refuels} refuel${refuels > 1 ? 's' : ''}</span>` : ''}
+          ${day.date ? `<span class="pill pill-date">📅 ${day.date}</span>` : ''}
+          <span class="chevron" id="chev-${i}">▶</span>
+        </div>
+      </div>
+      <div class="day-body" id="body-${i}">
+        ${day.stops.length ? day.stops.map(s => `
+          <div class="stop">
+            <div class="stop-icon ${s.type === 'gas' ? 'icon-gas' : 'icon-food'}">${s.type === 'gas' ? '⛽' : '🍽️'}</div>
+            <div class="stop-info">
+              <div class="stop-name">${s.name}</div>
+              ${s.detail ? `<div class="stop-detail">${s.detail}</div>` : ''}
+            </div>
+            ${(s.type !== 'gas' && s.cost) || s.type === 'gas' ? `<div class="stop-cost">${s.type === 'gas' ? 'fill up' : s.cost}</div>` : ''}
+          </div>`).join('')
+        : '<div class="stop"><div class="stop-detail" style="padding:4px 0">No stops added for this day.</div></div>'}
+      </div>`;
+    container.appendChild(card);
+  });
+
+  document.getElementById('mTotalMiles').textContent = totalMiles.toLocaleString() + ' mi';
+  document.getElementById('mTotalGas').textContent   = '$' + Math.round(totalGas);
+  document.getElementById('mTotalFood').textContent  = '$' + Math.round(totalFood);
+  document.getElementById('mTotal').textContent      = '$' + Math.round(totalGas + totalFood);
+}
+
+window.toggleDay = function(i) {
+  document.getElementById('body-' + i).classList.toggle('open');
+  document.getElementById('chev-' + i).classList.toggle('open');
+};
+
+['gasPrice','mpg','foodBudget','tankSize'].forEach(id =>
+  document.getElementById(id).addEventListener('input', renderPlanner)
+);
+
+addDayForm();
+</script>
+</body>
+</html>
